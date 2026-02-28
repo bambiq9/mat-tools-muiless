@@ -13,6 +13,7 @@ export const AssemblyUnitUI: FC<TAssemblyUnitProps> = ({
 	isSelected,
 	onCheckboxChange,
 	locationState,
+	children,
 }) => {
 	return (
 		<Card
@@ -57,7 +58,7 @@ export const AssemblyUnitUI: FC<TAssemblyUnitProps> = ({
 			<div className={styles.description}>
 				<Typography>{unit.description}</Typography>
 			</div>
-			<AssemblyUnitPartsList parts={unit.partsList} />
+			{children ?? <AssemblyUnitPartsList parts={unit.partsList} />}
 		</Card>
 	);
 };

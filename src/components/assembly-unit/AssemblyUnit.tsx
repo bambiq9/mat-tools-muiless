@@ -7,6 +7,7 @@ export const AssemblyUnit: FC<TAssemblyUnitProps> = ({
 	unit,
 	isSelected,
 	onCheckboxChange,
+	children,
 }) => {
 	const location = useLocation();
 
@@ -16,6 +17,8 @@ export const AssemblyUnit: FC<TAssemblyUnitProps> = ({
 			isSelected={isSelected}
 			onCheckboxChange={onCheckboxChange}
 			locationState={{ background: location }}
-		/>
+		>
+			{children}
+		</AssemblyUnitUI>
 	);
 };
