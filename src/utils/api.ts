@@ -3,8 +3,10 @@ import type {
 	TAssemblyUnitPart,
 	TInsulationGroup,
 	TUnit,
+	TUnitWithAssemblyData,
 	TUser,
 } from './types';
+import { getUnitWithAssemblyData } from './unit-helpers';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -116,3 +118,18 @@ export const getUnitsApi = async (): Promise<TUnit[]> => fetchData('units');
 
 export const getUnitApi = async (unitId: string): Promise<TUnit> =>
 	fetchData(`units/${unitId}`);
+
+/**
+ * Fetches a TUnit with its related TAssemblyUnits and all parts with quantities.
+ * Assembles data from separate endpoints (no duplication in DB).
+ */
+export const getUnitWithAssemblyDataApi = async (
+	unitId: string
+): Promise<TUnitWithAssemblyData | null> => {
+	const [units, assemblyUnits, parts] = await Promise.all([
+		fetchData<TUnit[]>('units'),
+		fetchData<TAssemblyUnit[]>('assemblyUnits'),
+		fetchData<TAssemblyUnitPart[]>('assemblyUnitParts'),
+	]);
+	return getUnitWithAssemblyData(unitId, units, assemblyUnits, parts);
+};

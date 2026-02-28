@@ -39,8 +39,30 @@ export type TUnit = {
 	id: string;
 	name: string;
 	insulation: TInsulationGroup[] | null;
+	assemblyUnits?: TUnitAssemblyUnitRef[] | null;
 	filter: null;
 	date: string;
+	lastReady?: number;
+};
+
+export type TUnitWithAssemblyData = {
+	unit: TUnit;
+	assemblyUnits: TUnitAssemblyUnitWithParts[];
+	allParts: TUnitPartWithQuantity[];
+	missingReferences: {
+		assemblyUnitIds: string[];
+		partIds: string[];
+	};
+};
+
+export type TUnitPartWithQuantity = {
+	part: TAssemblyUnitPart;
+	partQuantityInUnit: number;
+	assemblyUnitQuantity: number;
+	totalQuantity: number;
+	assemblyUnitName: string;
+	assemblyUnitId: string;
+	assemblyUnitActive: boolean;
 };
 
 export type TBlueprint = {
@@ -52,6 +74,8 @@ export type TAssemblyUnitPart = {
 	name: string;
 	blueprint?: TBlueprint;
 };
+
+export type TAssemblyWithParts = TAssemblyUnit & ISelectedPart;
 
 export type ISelectedPart = TAssemblyUnitPart & {
 	quantity: number;
@@ -66,9 +90,22 @@ export type TAssemblyUnit = {
 	id: string;
 	name: string;
 	parts: TAssemblyUnitPartsList[];
-	blueprint: TBlueprint;
+	blueprint?: TBlueprint;
 	description?: string;
 	active?: boolean;
+	unit?: string;
+	date?: string;
+};
+
+export type TUnitAssemblyUnitWithParts = {
+	assemblyUnit: TAssemblyUnit;
+	quantity: number;
+	parts: TUnitPartWithQuantity[];
+};
+
+export type TUnitAssemblyUnitRef = {
+	assemblyUnitId: string;
+	quantity: number;
 };
 
 export type TAssemblyUnitCardPart = TAssemblyUnitPartsList & { name: string };
